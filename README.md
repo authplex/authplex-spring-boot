@@ -1,0 +1,68 @@
+# AuthCore Spring Boot Demo
+
+Spring Boot 3.2 application demonstrating OAuth2 resource server integration with AuthCore IAM.
+
+## Quick Start
+
+```bash
+# Run with Maven
+./mvnw spring-boot:run
+
+# Or with Docker Compose
+docker compose up
+```
+
+## Endpoints
+
+### Public (no auth required)
+| Method | Path                  | Description        |
+|--------|-----------------------|--------------------|
+| POST   | /api/auth/register    | Register user      |
+| POST   | /api/auth/login       | Login              |
+| POST   | /api/auth/logout      | Logout             |
+| POST   | /api/auth/otp/request | Request OTP        |
+| POST   | /api/auth/otp/verify  | Verify OTP         |
+| POST   | /api/auth/password/reset | Reset password  |
+
+### Authenticated
+| Method | Path                   | Description               |
+|--------|------------------------|---------------------------|
+| GET    | /api/profile           | Current user profile      |
+| GET    | /api/profile/permissions | User permissions list   |
+
+### Permission-gated
+| Method | Path               | Required Authority |
+|--------|--------------------|--------------------|
+| GET    | /api/protected/data  | data:read          |
+| POST   | /api/protected/data  | data:write         |
+
+### Admin
+| Method | Path          | Required Role  |
+|--------|---------------|----------------|
+| *      | /api/admin/** | super_admin    |
+
+### Actuator
+| Path              | Description |
+|-------------------|-------------|
+| /actuator/health  | Health check (includes AuthCore status) |
+| /actuator/info    | App info    |
+| /actuator/metrics | Metrics     |
+
+## Environment Variables
+
+| Variable              | Default                  | Description            |
+|-----------------------|--------------------------|------------------------|
+| AUTHCORE_ISSUER       | http://localhost:8080     | JWT issuer URI         |
+| AUTHCORE_JWK_SET_URI  | http://localhost:8080/jwks| JWKS endpoint          |
+| AUTHCORE_BASE_URL     | http://localhost:8080     | AuthCore base URL      |
+| AUTHCORE_TENANT_ID    | default                  | Default tenant ID      |
+| AUTHCORE_CLIENT_ID    | my-app                   | OAuth2 client ID       |
+| AUTHCORE_CLIENT_SECRET|                          | OAuth2 client secret   |
+
+## Architecture
+
+- **SecurityConfig**: OAuth2 resource server with JWT validation against AuthCore JWKS
+- **AuthCoreJwtConverter**: Maps `roles` claim to `ROLE_xxx` authorities, `permissions` to direct authorities
+- **TenantContextFilter**: Extracts tenant ID from JWT `tid` claim or `X-Tenant-ID` header
+- **AuthCoreClient**: WebClient-based HTTP client for AuthCore API
+- **AuthCoreHealthIndicator**: Actuator health check for AuthCore connectivity
