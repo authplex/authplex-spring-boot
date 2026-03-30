@@ -36,6 +36,12 @@ docker compose up
 | GET    | /api/protected/data  | data:read          |
 | POST   | /api/protected/data  | data:write         |
 
+### Agent (M2M)
+| Method | Path              | Required Authority |
+|--------|-------------------|--------------------|
+| GET    | /api/agent/token  | super_admin (role) |
+| GET    | /api/agent/status | data:read          |
+
 ### Admin
 | Method | Path          | Required Role  |
 |--------|---------------|----------------|
@@ -59,10 +65,32 @@ docker compose up
 | AUTHCORE_CLIENT_ID    | my-app                   | OAuth2 client ID       |
 | AUTHCORE_CLIENT_SECRET|                          | OAuth2 client secret   |
 
+## AI Agent / M2M Authentication
+
+The `AgentAuthService` handles client_credentials token management for service-to-service calls:
+
+```java
+@Autowired
+AgentAuthService agentAuth;
+
+// Get cached token (auto-refreshes before expiry)
+String token = agentAuth.getAccessToken();
+
+// Or create an authenticated WebClient for downstream calls
+WebClient client = agentAuth.authenticatedClient("https://api.example.com").build();
+Map response = client.get().uri("/data").retrieve().bodyToMono(Map.class).block();
+```
+
+The JWT includes:
+- `sub` = client_id (agent identity)
+- `permissions` = granted scopes
+- `endpoints` = allowed API paths (if configured)
+
 ## Architecture
 
 - **SecurityConfig**: OAuth2 resource server with JWT validation against AuthCore JWKS
 - **AuthCoreJwtConverter**: Maps `roles` claim to `ROLE_xxx` authorities, `permissions` to direct authorities
 - **TenantContextFilter**: Extracts tenant ID from JWT `tid` claim or `X-Tenant-ID` header
 - **AuthCoreClient**: WebClient-based HTTP client for AuthCore API
+- **AgentAuthService**: Client credentials token management for M2M/agent authentication
 - **AuthCoreHealthIndicator**: Actuator health check for AuthCore connectivity
