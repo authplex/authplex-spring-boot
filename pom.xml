@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.authcore</groupId>
-    <artifactId>authcore-spring-boot-demo</artifactId>
+    <groupId>com.authplex</groupId>
+    <artifactId>authplex-spring-boot-demo</artifactId>
     <version>0.1.0</version>
-    <name>authcore-spring-boot-demo</name>
-    <description>Spring Boot client for AuthCore IAM</description>
+    <name>authplex-spring-boot-demo</name>
+    <description>Spring Boot client for AuthPlex IAM</description>
 
     <properties>
         <java.version>21</java.version>

@@ -1,6 +1,6 @@
-# AuthCore Spring Boot Demo
+# AuthPlex Spring Boot Demo
 
-Spring Boot 3.2 application demonstrating OAuth2 resource server integration with AuthCore IAM.
+Spring Boot 3.2 application demonstrating OAuth2 resource server integration with AuthPlex IAM.
 
 ## Quick Start
 
@@ -50,7 +50,7 @@ docker compose up
 ### Actuator
 | Path              | Description |
 |-------------------|-------------|
-| /actuator/health  | Health check (includes AuthCore status) |
+| /actuator/health  | Health check (includes AuthPlex status) |
 | /actuator/info    | App info    |
 | /actuator/metrics | Metrics     |
 
@@ -58,12 +58,12 @@ docker compose up
 
 | Variable              | Default                  | Description            |
 |-----------------------|--------------------------|------------------------|
-| AUTHCORE_ISSUER       | http://localhost:8080     | JWT issuer URI         |
-| AUTHCORE_JWK_SET_URI  | http://localhost:8080/jwks| JWKS endpoint          |
-| AUTHCORE_BASE_URL     | http://localhost:8080     | AuthCore base URL      |
-| AUTHCORE_TENANT_ID    | default                  | Default tenant ID      |
-| AUTHCORE_CLIENT_ID    | my-app                   | OAuth2 client ID       |
-| AUTHCORE_CLIENT_SECRET|                          | OAuth2 client secret   |
+| AUTHPLEX_ISSUER       | http://localhost:8080     | JWT issuer URI         |
+| AUTHPLEX_JWK_SET_URI  | http://localhost:8080/jwks| JWKS endpoint          |
+| AUTHPLEX_BASE_URL     | http://localhost:8080     | AuthPlex base URL      |
+| AUTHPLEX_TENANT_ID    | default                  | Default tenant ID      |
+| AUTHPLEX_CLIENT_ID    | my-app                   | OAuth2 client ID       |
+| AUTHPLEX_CLIENT_SECRET|                          | OAuth2 client secret   |
 
 ## AI Agent / M2M Authentication
 
@@ -88,9 +88,9 @@ The JWT includes:
 
 ## Architecture
 
-- **SecurityConfig**: OAuth2 resource server with JWT validation against AuthCore JWKS
-- **AuthCoreJwtConverter**: Maps `roles` claim to `ROLE_xxx` authorities, `permissions` to direct authorities
+- **SecurityConfig**: OAuth2 resource server with JWT validation against AuthPlex JWKS
+- **AuthPlexJwtConverter**: Maps `roles` claim to `ROLE_xxx` authorities, `permissions` to direct authorities
 - **TenantContextFilter**: Extracts tenant ID from JWT `tid` claim or `X-Tenant-ID` header
-- **AuthCoreClient**: WebClient-based HTTP client for AuthCore API
+- **AuthPlexClient**: WebClient-based HTTP client for AuthPlex API
 - **AgentAuthService**: Client credentials token management for M2M/agent authentication
-- **AuthCoreHealthIndicator**: Actuator health check for AuthCore connectivity
+- **AuthPlexHealthIndicator**: Actuator health check for AuthPlex connectivity

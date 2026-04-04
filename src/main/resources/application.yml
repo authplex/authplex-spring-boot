@@ -6,14 +6,14 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: ${AUTHCORE_ISSUER:http://localhost:8080}
-          jwk-set-uri: ${AUTHCORE_JWK_SET_URI:http://localhost:8080/jwks}
+          issuer-uri: ${AUTHPLEX_ISSUER:http://localhost:8080}
+          jwk-set-uri: ${AUTHPLEX_JWK_SET_URI:http://localhost:8080/jwks}
 
-authcore:
-  base-url: ${AUTHCORE_BASE_URL:http://localhost:8080}
-  tenant-id: ${AUTHCORE_TENANT_ID:default}
-  client-id: ${AUTHCORE_CLIENT_ID:my-app}
-  client-secret: ${AUTHCORE_CLIENT_SECRET:}
+authplex:
+  base-url: ${AUTHPLEX_BASE_URL:http://localhost:8080}
+  tenant-id: ${AUTHPLEX_TENANT_ID:default}
+  client-id: ${AUTHPLEX_CLIENT_ID:my-app}
+  client-secret: ${AUTHPLEX_CLIENT_SECRET:}
 
 management:
   endpoints:
